@@ -91,6 +91,14 @@ function log(message: string, context: string) {
     console.log(`[${timestamp}] [${context}] ${message}`);
 }
 
+function requireSessionSecret(): string {
+  const secret = process.env.SESSION_SECRET;
+  if (!secret || secret.length < 32) {
+    throw new Error("SESSION_SECRET must contain at least 32 characters");
+  }
+  return secret;
+}
+
 export function setupAuth(app: Express) {
         const sessionSettings: session.SessionOptions = {
             secret: sessionSecret,
