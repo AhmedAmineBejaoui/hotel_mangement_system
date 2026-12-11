@@ -1,21 +1,21 @@
+import "dotenv/config";
 import pkg from "pg";
 const { Client } = pkg;
 
 import { drizzle } from "drizzle-orm/node-postgres";
 
-const connectionString = process.env.DATABASE_URL;
-if (!connectionString) {
-  throw new Error("DATABASE_URL must be configured before starting the server");
+const databaseUrl = process.env.DATABASE_URL;
+if (!databaseUrl) {
+  throw new Error("DATABASE_URL is required. Set it before starting the application.");
 }
 
-const client = new Client({ connectionString });
+const client = new Client({ connectionString: databaseUrl });
 
 client
   .connect()
   .then(() => console.log("Connected to the database"))
   .catch((err) => console.error("Database connection error:", err));
 
-// Création de l'instance Drizzle ORM
 const db = drizzle(client);
 
 export { client, db };
