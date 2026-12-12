@@ -22,8 +22,8 @@ A full-stack hotel operations application organized around guests, rooms, bookin
 Requirements: Node.js, npm, and a PostgreSQL database.
 
 ```bash
-git clone https://github.com/AhmedAmineBejaoui/hotel_mangement_system.git
-cd hotel_mangement_system
+git clone https://github.com/AhmedAmineBejaoui/hotel-management-system.git
+cd hotel-management-system
 npm ci
 ```
 
