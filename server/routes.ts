@@ -32,7 +32,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     const statusCode = err.statusCode || 500;
     const message = err.message || 'Internal Server Error';
     
-    res.status(status).json(message);
+    res.status(statusCode).json({ message });
   });
 
   const httpServer = createServer(app);
