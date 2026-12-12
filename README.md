@@ -1,0 +1,57 @@
+# Hotel Management System
+
+A full-stack hotel operations application organized around guests, rooms, bookings, payments, staff, and dashboard reporting.
+
+## Application areas
+
+- Hotel dashboard with booking and room summaries
+- Guest and room management screens
+- Booking and payment workflows
+- Staff management
+- Express API handlers with request validation
+
+## Technology
+
+- React, TypeScript, Vite, and Wouter
+- Node.js and Express
+- PostgreSQL with Drizzle ORM
+- Zod for request and data validation
+
+## Run locally
+
+Requirements: Node.js, npm, and a PostgreSQL database.
+
+```bash
+git clone https://github.com/AhmedAmineBejaoui/hotel_mangement_system.git
+cd hotel_mangement_system
+npm ci
+```
+
+Create a local `.env` file from `.env.example`, then set your own database connection and session secret:
+
+```bash
+cp .env.example .env
+```
+
+Apply the database schema and start the development server:
+
+```bash
+npm run db:push
+npm run dev
+```
+
+Build the client application with:
+
+```bash
+npm run build
+```
+
+Keep real credentials in your local environment or secret store. Do not commit populated `.env` files.
+
+## Repository layout
+
+- `client/` — dashboard pages and shared UI
+- `server/` — authentication, API routes, and data handlers
+- `shared/` — database schema and shared types
+
+This is a portfolio application. Review its implementation and configuration before using it with real hotel or guest data.
